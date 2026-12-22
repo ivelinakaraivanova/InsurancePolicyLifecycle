@@ -95,7 +95,7 @@ Defined in the `_Measures` table in Power BI:
 | Loss Ratio | `Total Claims / Total Premium` |
 | Avg Risk Score | Average `risk_score` |
 | Active Rate % | `Active Policies / Total Policies` |
-| Renewal Rate % | `Renewal Candidates / Total Policies` |
+| Renewal Candidates % | `Renewal Candidates / Total Policies` |
 
 ---
 
