@@ -35,11 +35,11 @@ def main():
     df = df.withColumn("is_active",  F.col("lifecycle_status") == "active") \
            .withColumn("is_expired", F.col("lifecycle_status") == "expired")
     
-    # ── 3. Renewal candidates: expired within 90 days of reference date ──
+    # ── 3. Renewal candidates: active policies ending within 30 days of reference date ──
     df = df.withColumn(
         "renewal_candidate",
-        (F.col("is_expired") & 
-        (F.datediff(REFERENCE_DATE, F.col("insr_end")) <= 90))
+        F.col("is_active") & 
+        F.datediff(F.col("insr_end"), REFERENCE_DATE).between(0, 30)
     )
 
     # ── 4. Risk score: based on claim history, insured value, and vehicle age ──

@@ -138,10 +138,12 @@ Services defined in `docker-compose.yml`:
      python /home/jovyan/work/src/pyspark/raw_to_bronze.py"
    ```
 
-3. **Load PostgreSQL schema**
+3. **Load PostgreSQL schema and KPI views** (run both, in this order — the first script drops the views)
    ```bash
    docker exec -i insurance-postgres psql -U postgres -d insurance_db \
      < src/sql/create_star_schema_ins.sql
+   docker exec -i insurance-postgres psql -U postgres -d insurance_db \
+     < src/sql/create_kpi_views_ins.sql
    ```
 
 4. **Open dashboard**  
