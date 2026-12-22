@@ -68,7 +68,7 @@ Adds lifecycle business logic columns.
 | lifecycle_status  | string    | `active` / `expired` / `future` relative to 2018-12-31             |
 | is_active         | boolean   | True when `lifecycle_status = 'active'`                             |
 | is_expired        | boolean   | True when `lifecycle_status = 'expired'`                            |
-| renewal_candidate | boolean   | Expired AND `insr_end` within 90 days before reference date         |
+| renewal_candidate | boolean   | Active AND `insr_end` within 30 days after reference date         |
 | risk_score        | integer   | 0–3 composite: claim paid (>0) + null insured_value + vehicle age >15 |
 | gold_processed_at | timestamp | Timestamp when row was written to Gold                              |
 

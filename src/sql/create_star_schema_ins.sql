@@ -15,6 +15,12 @@
 -- ═══════════════════════════════════════════════════════════════════════════
 
 
+-- The KPI views select from fact_policies, so they must be dropped first.
+-- Run create_kpi_views_ins.sql after this script to recreate them.
+DROP VIEW IF EXISTS vw_portfolio_kpis;
+DROP VIEW IF EXISTS vw_vehicle_kpis;
+DROP VIEW IF EXISTS vw_product_kpis;
+
 DROP TABLE IF EXISTS fact_policies;
 DROP TABLE IF EXISTS dim_vehicle;
 DROP TABLE IF EXISTS dim_insurance_type;
@@ -113,6 +119,15 @@ JOIN dim_vehicle v
     AND p.seats_num::INTEGER IS NOT DISTINCT FROM v.seats_num
     AND p.carrying_capacity IS NOT DISTINCT FROM v.carrying_capacity
     AND p.usage             IS NOT DISTINCT FROM v.usage
+    -- Implied by the conditions above, so the result is the same. PostgreSQL cannot
+    -- hash or merge on IS NOT DISTINCT FROM; without these keys it falls back to a
+    -- nested loop (~34 billion row comparisons).
+    AND COALESCE(p.make, '')               = COALESCE(v.make, '')
+    AND COALESCE(p.type_vehicle, '')       = COALESCE(v.type_vehicle, '')
+    AND COALESCE(p.usage, '')              = COALESCE(v.usage, '')
+    AND COALESCE(p.ccm_ton, -1)            = COALESCE(v.ccm_ton, -1)
+    AND COALESCE(p.seats_num::INTEGER, -1) = COALESCE(v.seats_num, -1)
+    AND COALESCE(p.carrying_capacity, -1)  = COALESCE(v.carrying_capacity, -1)
 JOIN dim_insurance_type i
     ON p.insr_type = i.insr_type_code;
 
