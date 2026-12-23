@@ -28,10 +28,10 @@ SELECT * FROM vw_portfolio_kpis;
 
 
 -- ── vehicle_kpis_view ──────────────────────────────────────────────────────
+-- One row per make: averages and ratios must not be summed in Power BI.
 CREATE OR REPLACE VIEW vw_vehicle_kpis AS
 SELECT
     v.make,
-    v.type_vehicle,
     COUNT(*)                                                           AS policy_count,
     SUM(fp.is_active::INT)                                             AS active_count,
     ROUND(AVG(fp.vehicle_age)::NUMERIC, 1)                             AS avg_vehicle_age,
@@ -43,7 +43,7 @@ SELECT
     ROUND(AVG(fp.risk_score)::NUMERIC, 2)                              AS avg_risk_score
 FROM fact_policies fp
 JOIN dim_vehicle v ON fp.vehicle_id = v.vehicle_id
-GROUP BY v.make, v.type_vehicle
+GROUP BY v.make
 ORDER BY policy_count DESC;
 
 SELECT * FROM vw_vehicle_kpis LIMIT 15;

@@ -68,7 +68,7 @@ Single-row summary across all policies.
 
 ### Vehicle KPIs (`vw_vehicle_kpis`)
 
-Grouped by `make` and `type_vehicle`. Same metrics as portfolio KPIs.
+Grouped by `make`, one row per make. Same metrics as portfolio KPIs.
 
 ### Product KPIs (`vw_product_kpis`)
 

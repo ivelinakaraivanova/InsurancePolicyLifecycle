@@ -75,7 +75,7 @@ docs/
 - `dim_insurance_type` — product type (Comprehensive, Third party, Other)
 - `dim_date` — calendar dimension (date, year, month, quarter)
 - `vw_portfolio_kpis` — portfolio-level KPI view
-- `vw_vehicle_kpis` — per-make/model KPI view
+- `vw_vehicle_kpis` — per-make KPI view
 - `vw_product_kpis` — per-product KPI view
 
 ---
